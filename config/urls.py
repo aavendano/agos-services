@@ -56,12 +56,12 @@ urlpatterns = [
     path("api/health", health_check, name="api_health_short"),
     path("admin/", admin.site.urls),
     # Internal channel admin API
-    path("api/channels/", include("apps.channels.urls")),
+    path("api/channels/", include("agos_services.apps.channels.urls")),
     # Shopify OAuth integration
-    path("api/auth/shopify/", include("apps.auth.urls")),
+    path("api/auth/shopify/", include("agos_services.apps.auth.urls")),
     # OAuth toolkit endpoints
     path("o/", include("oauth2_provider.urls", namespace="oauth2_provider")),
     # MCP Gateway Endpoints (The exclusive gateway for external agents/apps)
-    path("mcp/", include("apps.mcp_server.urls")),
+    path("mcp/", include("agos_services.apps.mcp_server.urls")),
 ]
 

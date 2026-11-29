@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.14.4-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -26,4 +26,4 @@ RUN python manage.py collectstatic --noinput || true
 EXPOSE 8000
 
 # Run ASGI server with Uvicorn workers under Gunicorn
-CMD ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+CMD ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
